@@ -43,8 +43,8 @@ export function vModell() {
   const np = S.newProc;
   const newProc = np ? `<form id="newProcForm" class="miniform">
       <label class="f">${t('Name')}<input type="text" id="npName" data-npf="name" value="${esc(np.name)}" required maxlength="160" placeholder="${t('z.B. Rahmen, Aluminium')}"></label>
-      <div class="row" style="align-items:flex-end;flex-wrap:wrap"><label class="f">${t('Einheit')}<select id="npUnit" data-npf="unit">${unitChoices().map(([v, l]) => `<option value="${v}" ${v === np.unit ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-      <label class="f">${t('Ort')}<input type="text" id="npLoc" data-npf="location" list="npLocList" value="${esc(np.location)}" maxlength="40" style="width:110px" autocomplete="off">${locList('npLocList')}</label>
+      <div class="row" style="align-items:flex-end;flex-wrap:wrap"><label class="f">${t('Einheit')}<select id="npUnit" data-npf="unit" required>${unitChoices().map(([v, l]) => `<option value="${v}" ${v === np.unit ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+      <label class="f">${t('Ort')}<input type="text" id="npLoc" data-npf="location" list="npLocList" value="${esc(np.location)}" required maxlength="40" style="width:110px" placeholder="${t('Ort, z.B. CH oder Germany')}" autocomplete="off">${locList('npLocList')}</label>
       <button class="btn small" type="button" data-act="np-map" title="${t('Den Ort auf der Karte der Regionalisierungsschicht setzen: Koordinaten und die räumliche Einheit dort.')}">${t('Auf der Karte …')}</button></div>
       ${np.lat != null ? `<p class="muted" style="font-size:13px;margin:0">${t('Punkt: {lat}, {lon}', { lat: np.lat, lon: np.lon })}${unitText(np.spatial)} <button class="linkbtn" type="button" data-act="np-point-clear">${t('entfernen')}</button></p>` : ''}
       <label class="f">${t('Beschreibung')}<textarea id="npDesc" data-npf="comment" rows="3" placeholder="${t('Was der Prozess umfasst, Quellen, Annahmen')}">${esc(np.comment)}</textarea></label>

@@ -935,7 +935,13 @@ document.addEventListener('submit', ev => {
       toast(t('Modell «{name}» angelegt. Jetzt den ersten Prozess anlegen.', { name }));
     } else if (f.id === 'newProcForm') {
       const n = S.newProc || {};
-      const r = await api('/api/models/process', { database: S.mdb, name: $('npName').value.trim(), unit: $('npUnit').value, location: $('npLoc').value.trim() || 'GLO', comment: ($('npDesc')?.value || '').trim(), lat: n.lat ?? null, lon: n.lon ?? null });
+      const name = $('npName').value.trim();
+      const unit = ($('npUnit').value || '').trim();
+      const location = ($('npLoc').value || '').trim();
+      if (!name) { toast(t('Bitte einen Namen eingeben.')); return; }
+      if (!unit) { toast(t('Bitte eine Einheit wählen.')); return; }
+      if (!location) { toast(t('Bitte einen Ort / eine Region eingeben.')); return; }
+      const r = await api('/api/models/process', { database: S.mdb, name, unit, location, comment: ($('npDesc')?.value || '').trim(), lat: n.lat ?? null, lon: n.lon ?? null });
       S.newProc = false; await loadState(); S.msel = r.id; S.prevScore = null; await loadView(); render();
       toast(t('Prozess angelegt. Füge jetzt Inputs hinzu.'));
     } else if (f.id === 'newSetupForm') {
