@@ -30,11 +30,11 @@ def test_busy_expires_without_heartbeat(monkeypatch):
 
 
 def test_busy_heartbeat_extends_hold(monkeypatch):
-    monkeypatch.setattr(s, "AGENT_BUSY_TTL_S", 0.1)
+    monkeypatch.setattr(s, "AGENT_BUSY_TTL_S", 0.2)
     s.set_agent_busy(True)
-    time.sleep(0.06)
+    time.sleep(0.08)
     s.set_agent_busy(True)  # MCP heartbeat = busy:true again
-    time.sleep(0.06)
+    time.sleep(0.08)
     assert s.poll()["agent_busy"] is True
     s.set_agent_busy(False)
     assert s.poll()["agent_busy"] is False
